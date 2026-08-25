@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>KAIV</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #050505;
+      color: white;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ENTER SCREEN */
+
+    #enter-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at center, #101020 0%, #050505 70%);
+      z-index: 100;
+      cursor: pointer;
+      transition: opacity 0.8s ease;
+    }
+
+    .enter-box {
+      text-align: center;
+      animation: pulse 2s infinite;
+    }
+
+    .enter-logo {
+      font-size: 80px;
+      font-weight: bold;
+      letter-spacing: 12px;
+      text-shadow:
+        0 0 10px #7b61ff,
+        0 0 30px #7b61ff,
+        0 0 60px #7b61ff;
+    }
+
+    .enter-text {
+      margin-top: 25px;
+      font-size: 14px;
+      letter-spacing: 5px;
+      color: #aaa;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.03);
+        opacity: 0.8;
+      }
+    }
+
+    /* MAIN PAGE */
+
+    #main {
+      display: none;
+      min-height: 100vh;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+      position: relative;
+    }
+
+    /* BACKGROUND */
+
+    .background-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: #4c36c7;
+      filter: blur(180px);
+      opacity: 0.25;
+      border-radius: 50%;
+      top: -200px;
+      left: -200px;
+      z-index: -1;
+    }
+
+    .background-glow2 {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: #1f6fff;
+      filter: blur(180px);
+      opacity: 0.15;
+      border-radius: 50%;
+      bottom: -200px;
+      right: -200px;
+      z-index: -1;
+    }
+
+    /* PROFILE */
+
+    .profile {
+      width: 100%;
+      max-width: 550px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .profile-image {
+      width: 130px;
+      height: 130px;
+      margin: auto;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #7b61ff;
+      box-shadow:
+        0 0 20px #7b61ff,
+        0 0 50px rgba(123, 97, 255, 0.5);
+    }
+
+    .name {
+      margin-top: 20px;
+      font-size: 55px;
+      letter-spacing: 10px;
+      font-weight: bold;
+      text-shadow:
+        0 0 10px #7b61ff,
+        0 0 30px #7b61ff;
+    }
+
+    .username {
+      margin-top: 10px;
+      color: #999;
+      font-size: 15px;
+    }
+
+    .status {
+      margin-top: 18px;
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid #333;
+      border-radius: 30px;
+      background: rgba(255,255,255,0.03);
+      font-size: 13px;
+    }
+
+    .online {
+      color: #7b61ff;
+      margin-right: 6px;
+    }
+
+    .quote {
+      margin-top: 30px;
+      color: #aaa;
+      font-size: 16px;
+      letter-spacing: 2px;
+    }
+
+    .line {
+      width: 70%;
+      height: 1px;
+      background: linear-gradient(
+        to right,
+        transparent,
+        #7b61ff,
+        transparent
+      );
+      margin: 35px auto;
+    }
+
+    /* TAGS */
+
+    .tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 10px 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid #222;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .tag:hover {
+      border-color: #7b61ff;
+      box-shadow: 0 0 15px rgba(123, 97, 255, 0.4);
+      transform: translateY(-3px);
+    }
+
+    /* SOCIAL LINKS */
+
+    .links {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link {
+      text-decoration: none;
+      color: white;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #222;
+      background: rgba(255,255,255,0.03);
+      transition: 0.3s;
+      letter-spacing: 1px;
+    }
+
+    .link:hover {
+      transform: scale(1.03);
+      border-color: #7b61ff;
+      background: rgba(123, 97, 255, 0.1);
+      box-shadow: 0 0 20px rgba(123, 97, 255, 0.25);
+    }
+
+    footer {
+      margin-top: 35px;
+      font-size: 11px;
+      color: #555;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 500px) {
+      .name {
+        font-size: 40px;
+      }
+
+      .enter-logo {
+        font-size: 50px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ENTER SCREEN -->
+
+  <div id="enter-screen" onclick="enterSite()">
+
+    <div class="enter-box">
+
+      <div class="enter-logo">
+        KAIV
+      </div>
+
+      <div class="enter-text">
+        CLICK TO ENTER
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- BACKGROUND -->
+
+  <div class="background-glow"></div>
+  <div class="background-glow2"></div>
+
+
+  <!-- MAIN WEBSITE -->
+
+  <main id="main">
+
+    <div class="profile">
+
+      <!-- PROFILBILD -->
+
+      <img
+        src="https://via.placeholder.com/300"
+        class="profile-image"
+        alt="KAIV"
+      >
+
+
+      <!-- NAME -->
+
+      <h1 class="name">KAIV</h1>
+
+      <div class="username">
+        @kaiv
+      </div>
+
+
+      <!-- STATUS -->
+
+      <div class="status">
+        <span class="online">●</span>
+        ONLINE
+      </div>
+
+
+      <!-- QUOTE -->
+
+      <div class="quote">
+        「 静かに、強く 」
+      </div>
+
+
+      <div class="line"></div>
+
+
+      <!-- TAGS -->
+
+      <div class="tags">
+
+        <div class="tag">🎮 GAMING</div>
+
+        <div class="tag">🎬 EDITING</div>
+
+        <div class="tag">⚡ CREATOR</div>
+
+      </div>
+
+
+      <div class="line"></div>
+
+
+      <!-- LINKS -->
+
+      <div class="links">
+
+        <a href="#" class="link">
+          🎵 TikTok
+        </a>
+
+        <a href="#" class="link">
+          💬 Discord
+        </a>
+
+        <a href="#" class="link">
+          🎥 Twitch
+        </a>
+
+        <a href="#" class="link">
+          ▶ YouTube
+        </a>
+
+      </div>
+
+
+      <footer>
+        © 2026 KAIV
+      </footer>
+
+    </div>
+
+  </main>
+
+
+  <script>
+
+    function enterSite() {
+
+      const enterScreen =
+        document.getElementById("enter-screen");
+
+      const main =
+        document.getElementById("main");
+
+
+      enterScreen.style.opacity = "0";
+
+
+      setTimeout(() => {
+
+        enterScreen.style.display = "none";
+
+        main.style.display = "flex";
+
+      }, 800);
+
+    }
+
+  </script>
+
+</body>
+</html>
